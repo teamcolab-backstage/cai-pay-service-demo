@@ -1,0 +1,31 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: cai-pay-service-demo
+  title: "cai-pay-service-demo"
+  description: cai-pay-service-demo
+  tags:
+    - java
+    - spring-boot
+    - rest-api
+    - backend
+  annotations:
+    github.com/project-slug: testdemorepo/cai-pay-service-demo
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/ci-cd: https://github.com/testdemorepo/cai-pay-service-demo/actions
+    backstage.io/kubernetes-id: cai-pay-service-demo
+    backstage.io/kubernetes-namespace: development
+    prometheus.io/alert: company-prod-alerts
+
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/team-transformation
+  system: system:default/unisys
+
+  providesApis:
+    - cai-pay-service-demo-api
+
+  consumesApis: []
+
+  dependsOn: []
